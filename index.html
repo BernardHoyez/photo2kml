@@ -1,1 +1,100 @@
-<h1>Bonjour</h1>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>photo2kml — Photos géolocalisées vers KML / GPX / KMZ</title>
+<meta name="description" content="Convertit des photos JPEG géolocalisées en fichier KML, GPX ou KMZ, avec carte de vérification Leaflet.">
+<meta name="theme-color" content="#15323a">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon192.png">
+<link rel="apple-touch-icon" href="./icons/icon192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<link rel="stylesheet" href="./js/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <h1>photo<span class="dot">2</span>kml</h1>
+    <p>Importez des photos JPEG géolocalisées, vérifiez leur position sur la carte, puis exportez un fichier KML, GPX ou KMZ prêt à ouvrir dans Google Earth.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="panel">
+    <h2>Importer des photos</h2>
+    <div class="import-grid">
+
+      <div class="import-card">
+        <h3>Fichiers locaux</h3>
+        <p class="hint">Une ou plusieurs photos JPEG, depuis l'ordinateur ou le smartphone.</p>
+        <label class="file-label">
+          Choisir des photos
+          <input type="file" id="fileInput" accept="image/jpeg" multiple>
+        </label>
+      </div>
+
+      <div class="import-card">
+        <h3>Dossier complet</h3>
+        <p class="hint">Sélectionne toutes les photos d'un dossier (navigateurs Chrome / Edge).</p>
+        <label class="file-label">
+          Choisir un dossier
+          <input type="file" id="folderInput" webkitdirectory directory multiple>
+        </label>
+      </div>
+
+      <div class="import-card">
+        <h3>Depuis le Web</h3>
+        <p class="hint">Une URL d'image par ligne. Le serveur distant doit autoriser le chargement (CORS).</p>
+        <textarea id="urlInput" placeholder="https://exemple.org/photos/img1.jpg"></textarea>
+        <button class="btn btn-primary" id="loadUrlsBtn">Charger depuis le Web</button>
+      </div>
+
+    </div>
+
+    <div id="busyBanner" hidden></div>
+    <ul id="importLog" aria-live="polite"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Carte de vérification</h2>
+    <div id="map"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Export</h2>
+    <p id="photoCount">Aucune photo géolocalisée chargée</p>
+    <div class="export-row">
+      <input type="text" id="exportName" value="photo2kml_export" placeholder="Nom du fichier">
+      <button class="btn btn-primary" id="downloadKML" disabled>Télécharger KML</button>
+      <button class="btn btn-primary" id="downloadGPX" disabled>Télécharger GPX</button>
+      <button class="btn btn-primary" id="downloadKMZ" disabled>Télécharger KMZ</button>
+      <button class="btn btn-ghost" id="resetBtn" disabled>Réinitialiser</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  photo2kml — application web progressive, fonctionne hors-ligne après un premier chargement.<br>
+  <a href="https://BernardHoyez.github.io/photo2kml" target="_blank" rel="noopener">BernardHoyez.github.io/photo2kml</a>
+</footer>
+
+<script src="./js/vendor/leaflet/leaflet.js"></script>
+<script src="./js/vendor/jszip/jszip.min.js"></script>
+<script src="./js/exif-gps.js"></script>
+<script src="./js/kml.js"></script>
+<script src="./js/gpx.js"></script>
+<script src="./js/kmz.js"></script>
+<script src="./js/map.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
